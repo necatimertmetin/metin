@@ -448,7 +448,7 @@ export function createSky(uRune: { value: THREE.Color }, projects: SkyProject[] 
     const sp: number[] = [], sk: number[] = [], lp: number[] = [], lk: number[] = [];
     ALL.forEach((k, ki) => {
       const name = k.project >= 0 ? projects[k.project]?.name : undefined;
-      const { pts, lines: strokes } = name === '2D Studio' ? studioGraph(false) : name === '2D' ? studioGraph(true) : runeGraph(GLYPHS[k.glyph]), scale = Math.tan(THREE.MathUtils.degToRad(k.size));
+      const { pts, lines: strokes } = name === '2D STUDIO' ? studioGraph(false) : name === '2D' ? studioGraph(true) : runeGraph(GLYPHS[k.glyph]), scale = Math.tan(THREE.MathUtils.degToRad(k.size));
       const at = pts.map(([x, y]) => onSky(k.az, k.el, x * scale, y * scale).multiplyScalar(R * 0.98));
       at.forEach((v) => { sp.push(v.x, v.y, v.z); sk.push(ki); });
       for (const [i, j] of strokes) { lp.push(at[i].x, at[i].y, at[i].z, at[j].x, at[j].y, at[j].z); lk.push(ki, ki); }
