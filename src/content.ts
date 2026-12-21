@@ -50,7 +50,7 @@ export const PROJECTS: Project[] = [
       en: "A studio that brings image, video, music and audio generation together on your own computer. Manage the production queue, models, LoRA training, hardware resources and media library from one interface. Open source, currently in development.",
     },
     link: { href: "https://github.com/necatimertmetin/zincir_proje", label: "GitHub" },
-    logo: "logos/2d-studio.png",
+    logo: "logos/2d-studio-runes.svg",
     color: "#a52d50",
   },
   {
