@@ -486,11 +486,45 @@ export function createRealm(uRunes: { value: THREE.Texture | null }) {
     };
   };
   const pieces = new Map<number, Promise<Piece | null>>();
-  const pieceOf = (project: number): Promise<Piece | null> => {
+    // Realm-only reliefs: keep the sky logos and nebulae independent.
+  const studioRelief = (character: boolean): THREE.Shape[] => {
+    const polygon = (points: number[][]) => {
+      const shape = new THREE.Shape();
+      points.forEach(([x, y], i) => i ? shape.lineTo(x / 100, y / 100) : shape.moveTo(x / 100, y / 100));
+      shape.closePath();
+      return shape;
+    };
+    const cut = (shape: THREE.Shape, points: number[][]) => {
+      const hole = new THREE.Path();
+      points.forEach(([x, y], i) => i ? hole.lineTo(x / 100, y / 100) : hole.moveTo(x / 100, y / 100));
+      hole.closePath(); shape.holes.push(hole);
+    };
+    if (!character) {
+      const seal = polygon([[0,85],[58,58],[78,0],[58,-58],[0,-85],[-58,-58],[-78,0],[-58,58]]);
+      cut(seal, [[0,70],[-47,47],[-63,0],[-47,-47],[0,-70],[47,-47],[63,0],[47,47]]);
+      const two = polygon([[-49,24],[-31,46],[-10,24],[-36,-24],[-10,-24],[-10,-36],[-52,-36],[-25,23],[-31,30],[-42,17]]);
+      const d = polygon([[7,-46],[7,46],[19,46],[19,36],[48,12],[48,0],[19,-25],[19,-46]]);
+      cut(d, [[19,20],[19,-9],[35,6]]);
+      return [seal, two, d];
+    }
+    // A horned, long-haired ringmaster in a high-collared tailcoat.
+    const figure = polygon([[-40,77],[-57,85],[-53,63],[-45,52],[-54,38],[-60,5],[-54,-25],[-62,-75],[-30,-65],[-16,-80],[-4,-49],[9,-80],[34,-75],[22,-23],[31,-5],[43,-17],[49,-8],[33,18],[17,26],[10,35],[17,48],[12,63],[23,85],[5,75],[-5,65],[-23,65],[-40,77]]);
+    cut(figure,[[-34,51],[-26,42],[-12,43],[-17,49]]);
+    cut(figure,[[-8,51],[-3,43],[7,45],[4,51]]);
+    cut(figure,[[-29,28],[-17,3],[-7,24]]);
+    cut(figure,[[0,24],[9,3],[17,26]]);
+    cut(figure,[[-38,-5],[-45,-46],[-29,-34],[-24,-9]]);
+    cut(figure,[[-15,-19],[-12,-43],[0,-23],[5,-11]]);
+    const staff = polygon([[54,-80],[60,-80],[60,14],[72,28],[78,43],[68,59],[58,80],[48,59],[38,43],[44,28],[54,14]]);
+    cut(staff,[[58,61],[47,43],[58,25],[69,43]]);
+    return [figure, staff];
+  };
+const pieceOf = (project: number): Promise<Piece | null> => {
     let pr = pieces.get(project);
     if (!pr) {
       const p = projects[project];
-      if (p?.face === 'lito') { const ls = litoShapes(1.7 / 512); pr = Promise.resolve(makePiece(ls.head, ls.eyes)); }
+      if (p?.name === '2D STUDIO' || p?.name === '2D') pr = Promise.resolve(makePiece(studioRelief(p.name === '2D'), null));
+      else if (p?.face === 'lito') { const ls = litoShapes(1.7 / 512); pr = Promise.resolve(makePiece(ls.head, ls.eyes)); }
       else if (p?.logo) pr = traceImage(p.logo, LOGO).then((sh) => (sh.length ? makePiece(sh, null) : null));
       else pr = Promise.resolve(null);
       pieces.set(project, pr);
@@ -779,10 +813,12 @@ totalEmissiveRadiance *= .25 + 1.6 * smoothstep(.17, .02, ed) * (.8 + .4 * n3(ve
       head.geometry = pc.head;
       eyes.visible = !!pc.eyes;
       /* Lito's frame carries letters along its lines too, its picture 1.7 across as its shapes are */
-      pieceU.uRuneOn.value = 1;
+      const customRelief = p?.name === '2D STUDIO' || p?.name === '2D';
+      pieceU.uRuneOn.value = customRelief ? 0 : 1;
+      if (customRelief) { pieceU.uLogo.value = null; pieceU.uPic.value = null; }
       pieceU.uLogoSpan.value = pc.eyes ? 1.7 : (LOGO * 560) / 440;
       if (pc.eyes) { pieceU.uLogo.value = litoLetters.texture; pieceU.uPic.value = null; }
-      if (!pc.eyes && p?.logo) {
+      if (!customRelief && !pc.eyes && p?.logo) {
         let l = runeLogos.get(project);
         if (!l) { l = createRuneLogo(p.logo, `#${c.glow.getHexString()}`); runeLogos.set(project, l); }
         pieceU.uLogo.value = l.texture;
