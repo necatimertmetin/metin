@@ -46,8 +46,8 @@ export const PROJECTS: Project[] = [
     el: 6.5,
     role: { tr: "Yerel yapay zekâ stüdyosu · açık kaynak", en: "Local AI studio · open source" },
     body: {
-      tr: "Görsel, video, müzik ve ses üretimini kendi bilgisayarında bir araya getiren bir stüdyo. Üretim kuyruğunu, modelleri, LoRA eğitimini, donanım kaynaklarını ve medya arşivini tek bir arayüzden yönetirsin. Açık kaynaklı, geliştirme aşamasında.",
-      en: "A studio that brings image, video, music and audio generation together on your own computer. Manage the production queue, models, LoRA training, hardware resources and media library from one interface. Open source, currently in development.",
+      tr: "Kendi bilgisayarını bir yapay zekâ prodüksiyon stüdyosuna dönüştüren açık kaynaklı bir platform. ComfyUI ile görseller üretir, onları videoya dönüştürür, müzik ve ses oluşturursun. Üretimleri sıraya koyar, ilerlemeyi ve donanım kullanımını canlı izler, sonuçları tek bir galeride toplarsın. Modellerin ve ürettiklerin bilgisayarında kalır. Geliştirme aşamasında.",
+      en: "An open-source platform that turns your own computer into an AI production studio. Powered by ComfyUI, it lets you create images, turn them into videos, and generate music and audio. Queue productions, follow their progress and hardware usage live, and collect the results in one gallery. Your models and creations stay on your computer. Currently in development.",
     },
     link: { href: "https://github.com/necatimertmetin/zincir_proje", label: "GitHub" },
     logo: "logos/2d-studio-runes.svg",
@@ -61,8 +61,8 @@ export const PROJECTS: Project[] = [
     el: 6.5,
     role: { tr: "2D Studio'nun yaratıcı asistanı", en: "2D Studio's creative assistant" },
     body: {
-      tr: "Stüdyonun içinde yaşayan aristokrat bir yaratıcı yönetmen. Konuşur, hatırlar, üretimleri planlar, promptlar yazar ve kuyruğu yönetir. Müzik çalınca dans eder. Gümüş saçları, kızıl gözleri ve asasıyla kendine ait bir sahnesi vardır.",
-      en: "An aristocratic creative director living inside the studio. She talks, remembers, plans productions, writes prompts and manages the queue. When music plays, she dances. With silver hair, crimson eyes and her staff, she has a stage of her own.",
+      tr: "2D Studio'nun içinde yaşayan, kendini sahnenin sahibi sanan aristokrat bir yaratıcı yönetmen. Yerel dil modelleriyle konuşur, fikirlerini üretim taslaklarına ve promptlara dönüştürür, stüdyonun araçlarını kullanarak üretim başlatabilir. Tarayıcı eklentisiyle stüdyonun dışına da çıkar. Müzik çalınca dans eder; her işin biraz gösteriye ihtiyacı olduğuna inanır.",
+      en: "An aristocratic creative director who lives inside 2D Studio and considers the stage her own. Powered by local language models, she talks with you, turns ideas into production drafts and prompts, and can start generations using the studio's tools. Her browser extension takes her beyond the studio. She dances when music plays; she believes every job deserves a little show.",
     },
     logo: "logos/twod-runes.svg",
     color: "#d58b9f",
