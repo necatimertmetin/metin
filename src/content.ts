@@ -39,6 +39,35 @@ export type Project = {
 /** The work, written in the sky. */
 export const PROJECTS: Project[] = [
   {
+    id: "2d-studio",
+    name: "2D Studio",
+    glyph: 0x1a,
+    az: -27,
+    el: 6.5,
+    role: { tr: "Yerel yapay zekâ stüdyosu · açık kaynak", en: "Local AI studio · open source" },
+    body: {
+      tr: "Kendi bilgisayarını bir yapay zekâ prodüksiyon stüdyosuna dönüştüren açık kaynaklı bir platform. ComfyUI ile görseller üretir, onları videoya dönüştürür, müzik ve ses oluşturursun. Üretimleri sıraya koyar, ilerlemeyi ve donanım kullanımını canlı izler, sonuçları tek bir galeride toplarsın. Modellerin ve ürettiklerin bilgisayarında kalır. Geliştirme aşamasında.",
+      en: "An open-source platform that turns your own computer into an AI production studio. Powered by ComfyUI, it lets you create images, turn them into videos, and generate music and audio. Queue productions, follow their progress and hardware usage live, and collect the results in one gallery. Your models and creations stay on your computer. Currently in development.",
+    },
+    link: { href: "https://github.com/necatimertmetin/zincir_proje", label: "GitHub" },
+    logo: "logos/2d-studio-runes.svg",
+    color: "#a52d50",
+  },
+  {
+    id: "twod",
+    name: "2D",
+    glyph: 0x1b,
+    az: -20.5,
+    el: 6.5,
+    role: { tr: "2D Studio'nun yaratıcı asistanı", en: "2D Studio's creative assistant" },
+    body: {
+      tr: "2D Studio'nun içinde yaşayan, kendini sahnenin sahibi sanan aristokrat bir yaratıcı yönetmen. Yerel dil modelleriyle konuşur, fikirlerini üretim taslaklarına ve promptlara dönüştürür, stüdyonun araçlarını kullanarak üretim başlatabilir. Tarayıcı eklentisiyle stüdyonun dışına da çıkar. Müzik çalınca dans eder; her işin biraz gösteriye ihtiyacı olduğuna inanır.",
+      en: "An aristocratic creative director who lives inside 2D Studio and considers the stage her own. Powered by local language models, she talks with you, turns ideas into production drafts and prompts, and can start generations using the studio's tools. Her browser extension takes her beyond the studio. She dances when music plays; she believes every job deserves a little show.",
+    },
+    logo: "logos/twod-runes.svg",
+    color: "#d58b9f",
+  },
+  {
     id: "syncrosale",
     name: "SyncroSale",
     glyph: 0x3d,
