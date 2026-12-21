@@ -39,6 +39,35 @@ export type Project = {
 /** The work, written in the sky. */
 export const PROJECTS: Project[] = [
   {
+    id: "2d-studio",
+    name: "2D Studio",
+    glyph: 0x1a,
+    az: -27,
+    el: 6.5,
+    role: { tr: "Yerel yapay zekâ stüdyosu · açık kaynak", en: "Local AI studio · open source" },
+    body: {
+      tr: "Görsel, video, müzik ve ses üretimini kendi bilgisayarında bir araya getiren bir stüdyo. Üretim kuyruğunu, modelleri, LoRA eğitimini, donanım kaynaklarını ve medya arşivini tek bir arayüzden yönetirsin. Açık kaynaklı, geliştirme aşamasında.",
+      en: "A studio that brings image, video, music and audio generation together on your own computer. Manage the production queue, models, LoRA training, hardware resources and media library from one interface. Open source, currently in development.",
+    },
+    link: { href: "https://github.com/necatimertmetin/zincir_proje", label: "GitHub" },
+    logo: "logos/2d-studio.png",
+    color: "#a52d50",
+  },
+  {
+    id: "twod",
+    name: "2D",
+    glyph: 0x1b,
+    az: -20.5,
+    el: 6.5,
+    role: { tr: "2D Studio'nun yaratıcı asistanı", en: "2D Studio's creative assistant" },
+    body: {
+      tr: "Stüdyonun içinde yaşayan aristokrat bir yaratıcı yönetmen. Konuşur, hatırlar, üretimleri planlar, promptlar yazar ve kuyruğu yönetir. Müzik çalınca dans eder. Gümüş saçları, kızıl gözleri ve asasıyla kendine ait bir sahnesi vardır.",
+      en: "An aristocratic creative director living inside the studio. She talks, remembers, plans productions, writes prompts and manages the queue. When music plays, she dances. With silver hair, crimson eyes and her staff, she has a stage of her own.",
+    },
+    logo: "logos/twod.webp",
+    color: "#d58b9f",
+  },
+  {
     id: "syncrosale",
     name: "SyncroSale",
     glyph: 0x3d,
