@@ -74,6 +74,35 @@ void main() {
  * one-pixel skeleton (Zhang-Suen), and the skeleton traced into strokes; stars go at the stroke ends, joints and bends,
  * lines along the strokes. Points are in about unit size, centred, y up.
  */
+/** Sparse, hand-authored star paths for the two studio identities. */
+function studioGraph(character: boolean) {
+  const paths: [number, number][][] = character ? [
+    [[-34, -43], [-39, -19], [-31, 4], [-37, 22], [-27, 38], [-15, 40], [-22, 49], [-8, 43], [-3, 34], [4, 38], [0, 49], [14, 43], [18, 32], [25, 21], [20, 14], [27, 8], [12, -1], [10, -12]],
+    [[-15, 40], [-8, 25], [7, 18], [17, 20]],
+    [[-27, 38], [-20, 14], [-26, -9], [-19, -34]],
+    [[10, -12], [24, -19], [16, -34], [24, -46]],
+    [[-8, -9], [-20, -17], [-13, -32], [-19, -46]],
+    [[37, -46], [37, 12], [27, 25], [37, 46], [47, 25], [37, 12]],
+  ] : [
+    [[-46, 12], [-42, 25], [-29, 29], [-18, 21], [-20, 9], [-45, -22], [-17, -22]],
+    [[17, -22], [17, 29], [32, 29], [44, 19], [48, 4], [44, -11], [32, -22], [17, -22]],
+    [[0, -47], [0, -5], [-11, 9], [-13, 24], [0, 46], [13, 24], [11, 9], [0, -5]],
+    [[0, 32], [0, 7]],
+  ];
+  const pts: [number, number][] = [], lines: [number, number][] = [];
+  for (const path of paths) {
+    let prev = -1;
+    for (const [x, y] of path) {
+      const p: [number, number] = [x / 110, y / 110];
+      let i = pts.findIndex(([a,b]) => a === p[0] && b === p[1]);
+      if (i < 0) { i = pts.length; pts.push(p); }
+      if (prev >= 0 && prev !== i) lines.push([prev, i]);
+      prev = i;
+    }
+  }
+  return { pts, lines };
+}
+
 function runeGraph(glyph: string) {
   const S = 128, cv = document.createElement('canvas');
   cv.width = cv.height = S;
@@ -423,7 +452,8 @@ export function createSky(uRune: { value: THREE.Color }, projects: SkyProject[] 
   const build = () => {
     const sp: number[] = [], sk: number[] = [], lp: number[] = [], lk: number[] = [];
     ALL.forEach((k, ki) => {
-      const { pts, lines: strokes } = runeGraph(GLYPHS[k.glyph]), scale = Math.tan(THREE.MathUtils.degToRad(k.size));
+      const name = k.project >= 0 ? projects[k.project]?.name : undefined;
+      const { pts, lines: strokes } = name === '2D Studio' ? studioGraph(false) : name === '2D' ? studioGraph(true) : runeGraph(GLYPHS[k.glyph]), scale = Math.tan(THREE.MathUtils.degToRad(k.size));
       const at = pts.map(([x, y]) => onSky(k.az, k.el, x * scale, y * scale).multiplyScalar(R * 0.98));
       at.forEach((v) => { sp.push(v.x, v.y, v.z); sk.push(ki); });
       for (const [i, j] of strokes) { lp.push(at[i].x, at[i].y, at[i].z, at[j].x, at[j].y, at[j].z); lk.push(ki, ki); }
