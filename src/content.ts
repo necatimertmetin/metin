@@ -64,7 +64,7 @@ export const PROJECTS: Project[] = [
       tr: "Stüdyonun içinde yaşayan aristokrat bir yaratıcı yönetmen. Konuşur, hatırlar, üretimleri planlar, promptlar yazar ve kuyruğu yönetir. Müzik çalınca dans eder. Gümüş saçları, kızıl gözleri ve asasıyla kendine ait bir sahnesi vardır.",
       en: "An aristocratic creative director living inside the studio. She talks, remembers, plans productions, writes prompts and manages the queue. When music plays, she dances. With silver hair, crimson eyes and her staff, she has a stage of her own.",
     },
-    logo: "logos/twod.webp",
+    logo: "logos/twod-runes.svg",
     color: "#d58b9f",
   },
   {
